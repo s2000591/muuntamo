@@ -1,0 +1,35 @@
+# Moottorin tarkistus ja Windows-käännös. Paketti Muuntamo-Windows haetaan koneelle skriptillä hae-vst.ps1.
+name: Build
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: g++ -O3 -std=c++20 render.cpp -o render && ./render > /dev/null
+
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake -B build -A x64
+      - run: cmake --build build --config Release --parallel --target Muuntamo_VST3 Muuntamo_Standalone
+      - shell: pwsh
+        run: |
+          New-Item -ItemType Directory dist | Out-Null
+          Copy-Item -Recurse build/Muuntamo_artefacts/Release/VST3/Muuntamo.vst3 dist/
+          Copy-Item build/Muuntamo_artefacts/Release/Standalone/Muuntamo.exe dist/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Muuntamo-Windows
+          path: dist/
+          if-no-files-found: error
