@@ -7,7 +7,7 @@ if(BUILD_PLUGIN)
   include(FetchContent)
   FetchContent_Declare(JUCE GIT_REPOSITORY https://github.com/juce-framework/JUCE.git GIT_TAG 8.0.6 GIT_SHALLOW TRUE)
   FetchContent_MakeAvailable(JUCE)
-  juce_add_plugin(Muuntamo COMPANY_NAME Vuohi PLUGIN_MANUFACTURER_CODE Vuoh PLUGIN_CODE Muun
+  juce_add_plugin(Muuntamo COMPANY_NAME "Attic Workshop" PLUGIN_MANUFACTURER_CODE Vuoh PLUGIN_CODE Muun
       IS_SYNTH TRUE NEEDS_MIDI_INPUT TRUE FORMATS VST3 Standalone PRODUCT_NAME Muuntamo)
   juce_generate_juce_header(Muuntamo)
   target_sources(Muuntamo PRIVATE Plugin.cpp)
